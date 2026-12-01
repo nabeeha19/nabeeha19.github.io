@@ -453,14 +453,9 @@ html { scroll-padding-top: calc(var(--nav-h) + var(--space-md)); }
 .about-lead { max-width: 24ch; margin-top: var(--space-2xl); font-family: var(--font-display); font-size: clamp(2rem, 2.6vw + 1rem, 3.5rem); line-height: 1.14; letter-spacing: var(--tracking-display); text-wrap: balance; color: var(--color-ink); }
 .about-side { grid-column: 9 / -1; }
 .about-photo { aspect-ratio: 4 / 5; margin-bottom: var(--space-lg); border-radius: var(--radius-card); }
-/* the duotone multiplies over paper and lightens with ink; on the dark paper that
-   washes out, so at night the two tones swap: highlights take the ink, shadows the paper */
-:root[data-theme="dark"] [data-slot]:has(> img) { background: var(--color-ink); color: var(--color-paper); }
-:root[data-theme="dark"] [data-slot]:has(> img)::before { background: var(--color-paper); }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) [data-slot]:has(> img) { background: var(--color-ink); color: var(--color-paper); }
-  :root:not([data-theme]) [data-slot]:has(> img)::before { background: var(--color-paper); }
-}
+/* her portrait shows in its own colour: the theme's duotone is switched off here */
+.about-photo[data-slot] > img { filter: none; mix-blend-mode: normal; }
+.about-photo[data-slot]::before { content: none; }
 .facts { margin: 0; border-top: 3px double var(--color-ink); }
 .fact-row { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: var(--space-md); padding-block: var(--space-sm); border-bottom: 1px solid var(--color-rule); }
 .fact-row dt { font-size: var(--text-sm); color: var(--color-muted); }
