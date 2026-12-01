@@ -1,0 +1,650 @@
+/* Hallmark · shape: Long Document (a journal's first page) · genre: editorial · theme: Specimen (by request) · job: hire · draw: none, the layout was chosen in FigCraft (The Paper, 04)
+ * hero: Poster, the name, the sentence and the actions in the sky above a rising half-dome · nav: edge-aligned and sticky, a wordmark, four links and one action · footer: an ink mast, the address, links out and on the page, the name set full width and a colophon · imagery: the product, a 3D solar observatory whose telescope follows the pointer · signature: the dome rising under the name like a planet
+ * axes: light/high-contrast-serif/cool · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V4 · weakest: E, the hero is geometry laid over a vector still; every position is in one unit of the 1440 design so it scales as one piece, and phones get their own stacked hero */
+/* Hallmark · waive 80 · div.cme-canvas is Figure 2 with its legend and caption; the observatory is Plate 1 · the observatory dome and Figure 2 are a drawn plate and a labelled schematic of two eruptions, both made at the user's request */
+/* Hallmark · waive 82 · g.stars-field is the night sky around the Southern Cross and the faint field behind the travel constellation; g.iso-dots are the dome's rivets · the stars and the rivets are drawn things, two skies and a riveted dome, and count nothing */
+/* Hallmark · waive 44c · the hero is the dome stage below the name · the dome fills the first screen down to the horizon with the name behind it, so the headline's own box ends early */
+/* Hallmark · dismissed 58 · measured with every reveal shown, no screen passes 95 words; the fullest are About running into the MSc study's label and the paper's first page (title, byline, abstract) */
+/* Hallmark · dismissed 42 · the nav is the approved FigCraft design: a wordmark, three links and one action */
+/* answered: motion runs through the page at the user's request, deliberately heavy (GSAP entrances, scrubbed scroll scenes, velocity skew, magnetic buttons, a filling and rolling button hover, a sticky nav with a reading-progress hairline, one Lottie figure): transform and opacity only, none under reduced motion, everything readable without script */
+/* answered: dark mode is a night sky (stars, the Southern Cross) and the dome frozen at night; light mode is a pale day sky; in both the live dome's telescope follows the pointer, at the user's request */
+/* answered: with a mouse the pointer is the Sun by day and the Moon by night across the whole page, which the telescope tracks, at the user's request (Hallmark's craft notes avoid custom cursors): mouse and pen only, its centre is the hotspot; on links and buttons it goes into eclipse (a solar eclipse by day, a copper lunar eclipse by night) and grows a step so the target still reads; touch is untouched */
+/* answered: type is Besley (display and the wordmark), Hanken Grotesk (text) and Azeret Mono (metadata), at the user's second request for another face, replacing Gloock and Newsreader; picked from fonts.md's unclaimed faces by setting the real hero, title and abstract in four new pairings */
+/* answered: the page carries the content of the user's own first draft (about, MSc and BSc research, experience, education and skills, field notes, off duty with a travel constellation), imported at their request, so it runs past Hallmark's 450-word budget; files the draft linked but did not ship (CV, poster, charts, portrait) appear only once they are in public/ */
+/* answered: the primary is ink blue, not the theme's ink fill, as in the approved FigCraft design; blue stays under 5% of a screen */
+@import url("./tokens.css");
+@import url("./base.css");
+
+:root {
+  --font-display: var(--ff-besley), "Besley", ui-serif, serif;
+  --font-body: var(--ff-hanken), "Hanken Grotesk", ui-sans-serif, sans-serif;
+  --font-outlier: var(--ff-azeret), "Azeret Mono", ui-monospace, monospace;
+  --tracking-display: -0.015em;
+  --font-devanagari: var(--ff-devanagari), "Noto Serif Devanagari", serif;
+  --font-bengali: var(--ff-bengali), "Noto Serif Bengali", serif;
+  --gutter: clamp(20px, 8.333vw, 120px);
+  --text-body: 1.125rem;
+  --color-accent-deep: color-mix(in oklch, var(--color-accent) 82%, var(--color-ink));
+  /* the ink band, Figure 2 and the sky */
+  --color-band: var(--color-ink); --color-band-ink: var(--color-paper); --color-band-2: var(--color-paper-3); --color-band-muted: var(--color-rule);
+  --color-star: oklch(96% 0.025 90);
+  /* the sky: pale by day, dark by night, the same in either theme's tokens */
+  --sky-day-top: oklch(91% 0.035 232); --sky-day-low: oklch(96% 0.018 82);
+  --sky-night-top: oklch(12% 0.03 268); --sky-night-low: oklch(18% 0.04 262);
+  /* the hero's pointer: the Sun by day, the Moon by night */
+  --orb-sun-core: oklch(99% 0.025 95); --orb-sun-core2: oklch(96% 0.07 92); --orb-sun-mid: oklch(89% 0.13 82); --orb-sun-limb: oklch(72% 0.17 52);
+  --orb-sun-glow: oklch(90% 0.13 82 / 0.5); --orb-sun-grain: oklch(62% 0.15 55); --orb-sun-umbra: oklch(30% 0.05 45); --orb-sun-penumbra: oklch(58% 0.12 55);
+  --orb-moon-hi: oklch(93% 0.008 85); --orb-moon-mid: oklch(85% 0.01 80); --orb-moon-lo: oklch(74% 0.012 75);
+  --orb-occult: oklch(20% 0.02 262); --orb-corona: oklch(97% 0.015 230 / 0.85); --orb-diamond: oklch(99% 0.02 95);
+  --orb-umbra: oklch(32% 0.08 32 / 0.4); --orb-blood-hi: oklch(80% 0.11 58); --orb-blood-mid: oklch(58% 0.15 38); --orb-blood-lo: oklch(36% 0.1 30); --orb-blood-glow: oklch(55% 0.14 38 / 0.45);
+  --orb-moon-mare: oklch(56% 0.012 250); --orb-moon-grain: oklch(45% 0.01 250); --orb-moon-ray: oklch(98% 0.004 90); --orb-moon-glow: oklch(88% 0.03 240 / 0.3);
+  --cme-sun: oklch(84% 0.15 75); --cme-corona: oklch(78% 0.14 68 / 0.16); --cme-hit: oklch(86% 0.13 78);
+  --cme-earth: oklch(72% 0.13 245); --cme-pass: var(--color-band-muted);
+  --nav-h: 86px;
+}
+
+/* Night: the same tokens, after dark. Set by the head script, or by the system
+   when no choice is saved and script is off. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-paper: oklch(15% 0.026 268); --color-paper-2: oklch(19% 0.03 268); --color-paper-3: oklch(24% 0.032 268);
+  --color-ink: oklch(94% 0.014 82); --color-ink-2: oklch(84% 0.016 80); --color-muted: oklch(70% 0.02 262);
+  --color-rule: oklch(31% 0.03 266); --color-rule-2: oklch(44% 0.03 266);
+  --color-accent: oklch(76% 0.12 256); --color-accent-ink: oklch(15% 0.03 268); --color-focus: oklch(82% 0.12 256);
+  --color-guide: oklch(76% 0.12 256 / 0.5);
+  --color-accent-deep: color-mix(in oklch, var(--color-accent) 80%, var(--color-ink));
+  --color-band: oklch(10% 0.022 268); --color-band-ink: oklch(94% 0.014 82); --color-band-2: oklch(80% 0.016 80); --color-band-muted: oklch(52% 0.03 262);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --color-paper: oklch(15% 0.026 268); --color-paper-2: oklch(19% 0.03 268); --color-paper-3: oklch(24% 0.032 268);
+    --color-ink: oklch(94% 0.014 82); --color-ink-2: oklch(84% 0.016 80); --color-muted: oklch(70% 0.02 262);
+    --color-rule: oklch(31% 0.03 266); --color-rule-2: oklch(44% 0.03 266);
+    --color-accent: oklch(76% 0.12 256); --color-accent-ink: oklch(15% 0.03 268); --color-focus: oklch(82% 0.12 256);
+    --color-guide: oklch(76% 0.12 256 / 0.5);
+    --color-accent-deep: color-mix(in oklch, var(--color-accent) 80%, var(--color-ink));
+    --color-band: oklch(10% 0.022 268); --color-band-ink: oklch(94% 0.014 82); --color-band-2: oklch(80% 0.016 80); --color-band-muted: oklch(52% 0.03 262);
+    }
+}
+
+/* Day turns to night as a crossfade: the colour tokens (and the live dome's
+   own) are registered, so a theme change transitions them instead of
+   switching. Under reduced motion it switches. */
+@property --color-paper { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --color-paper-2 { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --color-paper-3 { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --color-ink { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --color-ink-2 { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --color-muted { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --color-rule { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --color-rule-2 { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --color-accent { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --color-accent-ink { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --color-focus { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --color-guide { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --color-band { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --color-band-ink { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --color-band-2 { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --color-band-muted { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --anatomy-page { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --anatomy-card { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --anatomy-text { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --anatomy-strong { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --anatomy-muted { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --anatomy-paper { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --anatomy-face { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --anatomy-top { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --anatomy-shade-0 { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --anatomy-shade-1 { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --anatomy-shade-2 { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --anatomy-shade-3 { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --anatomy-lit-top { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --anatomy-lit-shade { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --anatomy-hi { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --anatomy-mid { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --anatomy-lo { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --anatomy-faint { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --anatomy-lit { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --anatomy-halo { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --anatomy-dot { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --mat-body { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --mat-shine { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --mat-shade { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --mat-edge { syntax: "<color>"; inherits: true; initial-value: transparent; }
+:root { --dur-theme: 900ms; --ease-theme: cubic-bezier(.45, 0, .25, 1); transition: --color-paper var(--dur-theme) var(--ease-theme), --color-paper-2 var(--dur-theme) var(--ease-theme), --color-paper-3 var(--dur-theme) var(--ease-theme), --color-ink var(--dur-theme) var(--ease-theme), --color-ink-2 var(--dur-theme) var(--ease-theme), --color-muted var(--dur-theme) var(--ease-theme), --color-rule var(--dur-theme) var(--ease-theme), --color-rule-2 var(--dur-theme) var(--ease-theme), --color-accent var(--dur-theme) var(--ease-theme), --color-accent-ink var(--dur-theme) var(--ease-theme), --color-focus var(--dur-theme) var(--ease-theme), --color-guide var(--dur-theme) var(--ease-theme), --color-band var(--dur-theme) var(--ease-theme), --color-band-ink var(--dur-theme) var(--ease-theme), --color-band-2 var(--dur-theme) var(--ease-theme), --color-band-muted var(--dur-theme) var(--ease-theme); }
+.hero-live, .hero-live [data-mat] { transition: --anatomy-page var(--dur-theme) var(--ease-theme), --anatomy-card var(--dur-theme) var(--ease-theme), --anatomy-text var(--dur-theme) var(--ease-theme), --anatomy-strong var(--dur-theme) var(--ease-theme), --anatomy-muted var(--dur-theme) var(--ease-theme), --anatomy-paper var(--dur-theme) var(--ease-theme), --anatomy-face var(--dur-theme) var(--ease-theme), --anatomy-top var(--dur-theme) var(--ease-theme), --anatomy-shade-0 var(--dur-theme) var(--ease-theme), --anatomy-shade-1 var(--dur-theme) var(--ease-theme), --anatomy-shade-2 var(--dur-theme) var(--ease-theme), --anatomy-shade-3 var(--dur-theme) var(--ease-theme), --anatomy-lit-top var(--dur-theme) var(--ease-theme), --anatomy-lit-shade var(--dur-theme) var(--ease-theme), --anatomy-hi var(--dur-theme) var(--ease-theme), --anatomy-mid var(--dur-theme) var(--ease-theme), --anatomy-lo var(--dur-theme) var(--ease-theme), --anatomy-faint var(--dur-theme) var(--ease-theme), --anatomy-lit var(--dur-theme) var(--ease-theme), --anatomy-halo var(--dur-theme) var(--ease-theme), --anatomy-dot var(--dur-theme) var(--ease-theme), --mat-body var(--dur-theme) var(--ease-theme), --mat-shine var(--dur-theme) var(--ease-theme), --mat-shade var(--dur-theme) var(--ease-theme), --mat-edge var(--dur-theme) var(--ease-theme); }
+@media (prefers-reduced-motion: reduce) { :root, .hero-live, .hero-live [data-mat] { transition: none; } }
+
+/* What shows by day and by night: the still and caption of the theme, the
+   day sky or the stars (--night, 0 or 1, cross-faded). With the live dome
+   the still steps aside and the caption says the telescope follows the
+   pointer, except under reduced motion, where it holds the still's pose. */
+.hero-dome--night, .by-night { display: none; }
+:root[data-theme="dark"] .hero-dome--day, :root[data-theme="dark"] .by-day { display: none; }
+:root[data-theme="dark"] .hero-dome--night { display: block; }
+:root[data-theme="dark"] .by-night { display: inline; }
+.sky { --night: 0; }
+:root[data-theme="dark"] .sky { --night: 1; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .hero-dome--day, :root:not([data-theme]) .by-day { display: none; }
+  :root:not([data-theme]) .hero-dome--night { display: block; }
+  :root:not([data-theme]) .by-night { display: inline; }
+  :root:not([data-theme]) .sky { --night: 1; }
+}
+.plate-live { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-plate[data-live] :is(.by-day, .by-night) { display: none; }
+  .hero-plate[data-live] .plate-live { display: inline; }
+}
+
+/* The first screen waits for its entrance, only when script and motion are on
+   (html.js-motion); the head script's timer lifts it if the script never comes */
+/* GSAP's split masks clip; give them room above and below so no ascender, descender or accent is cut */
+.line-mask, .word-mask { padding-block: 0.1em 0.22em; margin-block: -0.1em -0.22em; }
+.js-motion:not(.motion-ready) :is(.sky, .hero-name, .hero-dome-wrap, .hero-copy > *, .hero-plate, .nav > *) { opacity: 0; }
+
+body { font-size: var(--text-body); }
+h1, h2 { font-variation-settings: "opsz" var(--display-optical); line-height: 1.02; }
+h3 { font-optical-sizing: auto; }
+.mono { font-family: var(--font-outlier); }
+.muted { color: var(--color-muted); }
+.label { font-family: var(--font-body); font-size: var(--text-sm); font-weight: 500; letter-spacing: 0; color: var(--color-muted); }
+
+/* ---------- controls */
+.btn {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 var(--space-xl);
+  border: 1px solid var(--color-accent); border-radius: var(--radius-card); background: var(--color-accent); color: var(--color-accent-ink);
+  font: 500 var(--text-md)/1 var(--font-body); white-space: nowrap; text-decoration: none; cursor: pointer;
+  transition: color var(--dur-long) var(--ease-out), border-color var(--dur-long) var(--ease-out), scale var(--dur-micro) var(--ease-out);
+}
+/* hover: ink rises through the button from below while the label rolls up and
+   a copy rolls in under it; press shrinks it a step. The magnet (motion.jsx)
+   moves it by transform, which the press's own scale composes with. */
+.btn::before {
+  content: ""; position: absolute; inset: -1px; z-index: -1; border-radius: inherit; background: var(--color-ink);
+  transform: translateY(101%); transition: transform var(--dur-long) var(--ease-out);
+}
+.btn:hover { color: var(--color-paper); border-color: var(--color-ink); }
+.btn:hover::before { transform: translateY(0); }
+.btn:active { scale: 0.96; }
+.btn-roll { display: inline-block; overflow: hidden; line-height: 1.25; vertical-align: top; }
+.btn-roll-in { position: relative; display: inline-block; transition: transform var(--dur-long) var(--ease-out); }
+.btn-roll-in::after { content: attr(data-text); content: attr(data-text) / ""; position: absolute; left: 0; top: 100%; }
+.btn:hover .btn-roll-in { transform: translateY(-100%); }
+.btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+:is(.btn, .theme-toggle):is(:disabled, [aria-disabled="true"]) { opacity: 0.45; cursor: not-allowed; transform: none; }
+.btn--small { min-height: 42px; padding: 0 var(--space-xl); font-size: var(--text-md); }
+/* links: the rule under them runs out to the right and redraws from the left */
+.link { position: relative; color: var(--color-ink); text-decoration: none; }
+.link::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -0.18em; height: 1px; background: var(--color-accent);
+  transform-origin: 100% 50%; pointer-events: none;
+}
+.link:hover::after { animation: link-redraw 700ms var(--ease-in-out); }
+@keyframes link-redraw {
+  0% { transform: scaleX(1); transform-origin: 100% 50%; }
+  45% { transform: scaleX(0); transform-origin: 100% 50%; }
+  55% { transform: scaleX(0); transform-origin: 0 50%; }
+  100% { transform: scaleX(1); transform-origin: 0 50%; }
+}
+.link:focus-visible, .nav a:focus-visible, .wordmark:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+.fill {
+  padding: 0 0.3em; border: 1px dashed color-mix(in oklch, var(--color-accent) 60%, transparent);
+  color: var(--color-accent); font-family: var(--font-outlier); font-size: 0.9em;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+.skip { position: absolute; left: var(--space-md); top: calc(-1 * var(--space-3xl)); z-index: var(--z-toast); padding: var(--space-xs) var(--space-md); background: var(--color-ink); color: var(--color-paper); }
+.skip:focus-visible { top: var(--space-md); outline: 2px solid var(--color-focus); outline-offset: 2px; }
+
+/* ---------- nav: sticks to the top; once the page leaves the top (html[data-stuck],
+   nav-watch.jsx) it rides 16px higher on its own frosted paper, and a hairline
+   under it fills with the reading position (motion.jsx) */
+html { scroll-padding-top: calc(var(--nav-h) + var(--space-md)); }
+.nav-bar { position: sticky; top: -16px; z-index: var(--z-sticky-nav); }
+.nav-bar::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; pointer-events: none;
+  background: color-mix(in srgb, var(--color-paper) 86%, transparent); backdrop-filter: blur(14px);
+  box-shadow: 0 1px 0 var(--color-rule), 0 12px 32px -20px color-mix(in oklch, var(--color-ink) 40%, transparent);
+  transition: opacity var(--dur-long) var(--ease-out);
+}
+:root[data-stuck] .nav-bar::before { opacity: 1; }
+.nav-progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--color-accent); transform: scaleX(0); transform-origin: 0 50%; pointer-events: none; }
+.nav { position: relative; display: flex; align-items: center; gap: var(--space-xl); min-height: 86px; transition: transform var(--dur-long) var(--ease-out); }
+:root[data-stuck] .nav { transform: translateY(8px); }
+:root[data-stuck] .nav::after { opacity: 0; }
+.nav::after { transition: opacity var(--dur-long) var(--ease-out); }
+.nav::after { content: ""; position: absolute; left: var(--gutter); right: var(--gutter); bottom: 0; border-bottom: 1px solid var(--color-rule); }
+.wordmark { margin-right: auto; font-family: var(--font-display); font-size: var(--text-md); font-weight: 400; text-decoration: none; white-space: nowrap; }
+.nav-links { display: flex; gap: 32px; margin: 0 var(--space-3xl) 0 0; padding: 0; list-style: none; }
+.nav-links a { position: relative; white-space: nowrap; color: var(--color-ink-2); text-decoration: none; transition: color var(--dur-short) var(--ease-out); }
+.nav-links a::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 1px; background: var(--color-accent);
+  transform: scaleX(0); transform-origin: 100% 50%; transition: transform var(--dur-long) var(--ease-out);
+}
+.nav-links a:hover { color: var(--color-ink); }
+.nav-links a:hover::after { transform: scaleX(1); transform-origin: 0 50%; }
+.theme-toggle {
+  display: inline-grid; place-items: center; width: 42px; height: 42px; margin-right: calc(-1 * var(--space-md)); padding: 0;
+  border: 1px solid var(--color-rule); border-radius: 50%; background: transparent; color: var(--color-ink); cursor: pointer;
+  transition: border-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+.theme-toggle:hover { border-color: var(--color-ink-2); }
+.theme-toggle svg { transition: rotate var(--dur-long) var(--ease-out); }
+.theme-toggle:hover svg { rotate: 35deg; }
+.theme-toggle:active { transform: scale(0.94); }
+.theme-toggle:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+.theme-toggle svg { overflow: visible; }
+.theme-toggle-sun { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; transform-origin: 12px 12px; transition: transform var(--dur-long) var(--ease-out), opacity var(--dur-short) var(--ease-out); }
+.theme-toggle-moon { fill: currentColor; transform-origin: 12px 12px; transition: transform var(--dur-long) var(--ease-out), opacity var(--dur-short) var(--ease-out); }
+/* the swap needs the script that sets the theme; without it the button cannot work, so it is not shown */
+:root:not(.js) .theme-toggle { display: none; }
+.js .theme-toggle:not([aria-pressed="true"]) .theme-toggle-moon { transform: rotate(-60deg) scale(0.4); opacity: 0; }
+.js .theme-toggle[aria-pressed="true"] .theme-toggle-sun { transform: rotate(90deg) scale(0.4); opacity: 0; }
+
+/* ---------- hero: one unit (--u) is 1px of the 1440 design, so the name, the
+   words and the dome scale as one piece. The name, the sentence and the
+   actions stand together in the sky, centred in the space above the dome;
+   the dome rises from the hero's foot, its top --dome-show units up. */
+.hero {
+  position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end;
+  min-height: calc(100svh - var(--nav-h)); overflow: clip; border-bottom: 1px solid var(--color-rule);
+}
+.hero-frame { position: relative; z-index: 1; flex: 1; display: flex; flex-direction: column; width: 100%; container-type: inline-size; max-width: var(--container); margin-inline: auto; }
+.hero-stage {
+  --u: calc(100cqi / 1440); --dome-show: 360;
+  position: relative; flex: 1; display: flex; flex-direction: column;
+  min-height: calc(700 * var(--u)); padding-bottom: calc((var(--dome-show) + 72) * var(--u));
+}
+.hero-name {
+  position: relative; z-index: 2; margin-top: auto;
+  max-width: none; font-size: calc(126 * var(--u)); line-height: 1; text-align: center; white-space: nowrap;
+}
+/* the still is 597 units high and the sphere's top sits 37 below its top edge */
+.hero-dome-wrap { position: absolute; z-index: 1; left: 0; right: 0; bottom: calc((var(--dome-show) + 37 - 597) * var(--u)); pointer-events: none; user-select: none; }
+.hero-dome-sink { position: relative; }
+.hero-dome { width: 100%; height: auto; transition: opacity var(--dur-long) var(--ease-out); }
+/* The live dome is cropped exactly as the still: the build's 1200 x 720 stage,
+   seen through the window (119.4, 140, 961.2 x 398.3) that freeze.mjs cuts.
+   It may rise above that window (the telescope at noon), never below the horizon. */
+.hero-live { position: absolute; inset: 0; opacity: 0; clip-path: inset(-60% 0 0 0); transition: opacity var(--dur-long) var(--ease-out); }
+.hero-live .ob-stage { position: absolute; left: calc(-119.4 / 961.2 * 100%); top: calc(-140 / 398.3 * 100%); width: calc(1200 / 961.2 * 100%); background: none; cursor: inherit; border-radius: 0; }
+.hero-dome-sink[data-live] .hero-live { opacity: 1; }
+.hero-dome-sink[data-live] .hero-dome { opacity: 0; }
+
+/* the sky fades in from the top of the hero, so it rises out of the page's
+   own paper under the nav; day and night cross-fade with the theme */
+.sky { position: absolute; inset: 0; z-index: 0; overflow: clip; pointer-events: none; }
+.sky-layer { position: absolute; inset: 0; transition: opacity var(--dur-theme) var(--ease-theme); }
+.sky-layer--day { opacity: calc(1 - var(--night)); background: linear-gradient(to bottom, transparent, var(--sky-day-top) 26%, var(--sky-day-low)); }
+.sky-layer--night { opacity: var(--night); background: linear-gradient(to bottom, transparent, var(--sky-night-top) 22%, var(--sky-night-low)); }
+.stars { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--color-star); opacity: var(--night); transition: opacity var(--dur-theme) var(--ease-theme); }
+@media (prefers-reduced-motion: reduce) { .sky-layer, .stars { transition: none; } }
+/* ---------- the page's pointer (orb-cursor.jsx): everywhere, with a mouse, the
+   Sun by day and the Moon by night stand in for the system cursor; the
+   telescope tracks it. On links and buttons it goes into eclipse. */
+.orb-cursor, .orb-cursor * { cursor: none; }
+.orb-pointer { position: fixed; z-index: var(--z-toast); top: -24px; left: -24px; width: 48px; height: 48px; pointer-events: none;
+  translate: -100px -100px; opacity: 0; transition: opacity var(--dur-short) var(--ease-out); will-change: translate; }
+.orb-pointer[data-show="on"] { opacity: 1; }
+.orb { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; transition: opacity var(--dur-theme) var(--ease-theme); }
+.orb-moon { opacity: 0; }
+:root[data-theme="dark"] .orb-sun { opacity: 0; }
+:root[data-theme="dark"] .orb-moon { opacity: 1; }
+.orb-stop-clear { stop-opacity: 0; }
+.orb-sun-glow { stop-color: var(--orb-sun-glow); }
+.orb-sun-core { stop-color: var(--orb-sun-core); }
+.orb-sun-core2 { stop-color: var(--orb-sun-core2); }
+.orb-sun-mid { stop-color: var(--orb-sun-mid); }
+.orb-sun-limb { stop-color: var(--orb-sun-limb); }
+.orb-sun-grain { opacity: 0.22; mix-blend-mode: multiply; }
+.orb-sun-grain-ink { flood-color: var(--orb-sun-grain); }
+.orb-sun-umbra { fill: var(--orb-sun-umbra); }
+.orb-sun-penumbra { fill: var(--orb-sun-penumbra); opacity: 0.85; }
+.orb-moon-glow { stop-color: var(--orb-moon-glow); }
+.orb-moon-hi { stop-color: var(--orb-moon-hi); }
+.orb-moon-mid { stop-color: var(--orb-moon-mid); }
+.orb-moon-lo { stop-color: var(--orb-moon-lo); }
+.orb-moon-maria { fill: var(--orb-moon-mare); opacity: 0.55; }
+.orb-moon-grain { opacity: 0.3; mix-blend-mode: multiply; }
+.orb-moon-grain-ink { flood-color: var(--orb-moon-grain); }
+.orb-moon-rays line { stroke: var(--orb-moon-ray); stroke-width: 0.7; stroke-linecap: round; opacity: 0.4; }
+.orb-moon-crater { fill: var(--orb-moon-ray); }
+
+/* eclipse, on a link or a button in the hero. The orb grows a step so it reads as
+   the thing that will be clicked, and shrinks back while pressed. */
+.orb-sun, .orb-moon { transition: opacity var(--dur-theme) var(--ease-theme), scale 420ms var(--ease-out); }
+.orb-pointer[data-eclipse="on"] .orb { scale: 1.3; }
+.orb-pointer[data-press="on"] .orb { scale: 0.86; }
+.orb-pointer[data-eclipse="on"][data-press="on"] .orb { scale: 1.1; }
+/* day: the Moon's disc crosses from the right, the halo dims, the corona opens and slowly turns */
+.js.orb-cursor .orb-occult { fill: var(--orb-occult); transform: translateX(60px); opacity: 0; transition: transform 520ms var(--ease-out), opacity 260ms var(--ease-out); }
+.orb-sun-halo { transition: opacity 420ms var(--ease-out); }
+.js.orb-cursor .orb-corona { opacity: 0; transform: scale(0.6) rotate(-20deg); transition: opacity 520ms var(--ease-out), transform 900ms var(--ease-out); }
+.orb-corona-in { stop-color: var(--orb-corona); }
+.orb-corona, .orb-corona > ellipse, .orb-diamond { transform-box: fill-box; transform-origin: 50% 50%; }
+.js.orb-cursor .orb-diamond { opacity: 0; }
+.orb-diamond-core, .orb-diamond-bead { stop-color: var(--orb-diamond); fill: var(--orb-diamond); }
+.orb-pointer[data-eclipse="on"] .orb-occult { transform: none; opacity: 1; }
+.orb-pointer[data-eclipse="on"] .orb-sun-halo { opacity: 0.25; }
+.orb-pointer[data-eclipse="on"] .orb-corona { opacity: 1; transform: none; }
+.orb-pointer[data-eclipse="on"] .orb-corona > ellipse { animation: orb-corona-turn 18s linear infinite; }
+.orb-pointer[data-eclipse="on"] .orb-diamond { animation: orb-diamond 1100ms 380ms var(--ease-out) both; }
+@keyframes orb-corona-turn { to { rotate: 360deg; } }
+@keyframes orb-diamond { 0% { opacity: 0; scale: 0.4; } 22% { opacity: 1; scale: 1.25; } 100% { opacity: 0; scale: 0.7; } }
+/* night: the umbra slides in from the left, soft-edged, and the disc goes copper */
+.orb-umbra { fill: var(--orb-umbra); transform: translateX(-80px); transition: transform 620ms var(--ease-out); }
+.js.orb-cursor .orb-blood { mix-blend-mode: multiply; opacity: 0; transition: opacity 620ms 120ms var(--ease-out); }
+.orb-blood-hi { stop-color: var(--orb-blood-hi); } .orb-blood-mid { stop-color: var(--orb-blood-mid); } .orb-blood-lo { stop-color: var(--orb-blood-lo); }
+.orb-blood-glow { stop-color: var(--orb-blood-glow); }
+.js.orb-cursor .orb-blood-halo { opacity: 0; transition: opacity 620ms 120ms var(--ease-out); }
+.orb-pointer[data-eclipse="on"] .orb-blood-halo { opacity: 1; }
+.orb-pointer[data-eclipse="on"] .orb-umbra { transform: translateX(10px); }
+.orb-pointer[data-eclipse="on"] .orb-blood { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .orb-pointer, .orb { transition: none; } }
+.hero-copy {
+  position: relative; z-index: 2; margin: calc(28 * var(--u)) auto auto;
+  width: max(27rem, calc(560 * var(--u))); text-align: center;
+}
+.hero-sentence, .hero-actions .link, .hero-plate { text-shadow: 0 0 14px var(--color-paper), 0 0 4px var(--color-paper), 0 0 1px var(--color-paper); }
+/* the live telescope faces the reader and its barrel can cross the caption
+   on the dome's face: a soft clearing of paper behind it keeps it readable */
+.hero-plate::before { content: ""; position: absolute; z-index: -1; inset: -40% -6%; opacity: 0; pointer-events: none;
+  background: radial-gradient(closest-side, var(--color-paper) 55%, color-mix(in oklch, var(--color-paper) 0%, transparent));
+  transition: opacity var(--dur-long) var(--ease-out); }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-stage:has(.hero-dome-sink[data-live]) .hero-plate::before { opacity: 0.88; }
+}
+.hero-sentence { margin-inline: auto; max-width: 30ch; font-size: clamp(1.0625rem, calc(21 * var(--u)), 1.3125rem); line-height: 1.48; color: var(--color-ink-2); }
+.hero-actions { display: flex; justify-content: center; align-items: center; gap: var(--space-xl); margin-top: var(--space-xl); }
+.hero-actions > * { white-space: nowrap; }
+.hero-plate {
+  position: absolute; z-index: 2; left: 50%; bottom: calc(38 * var(--u)); translate: -50% 0;
+  width: max(24rem, calc(640 * var(--u))); max-width: none; text-align: center; text-wrap: balance; font-size: var(--text-xs); line-height: 1.5; color: var(--color-muted);
+}
+
+@media (max-width: 50rem) {
+  .hero { border-bottom: 0; justify-content: flex-end; }
+  .hero-stage { flex: none; min-height: 0; padding: var(--space-xl) 0 0; }
+  .hero-name { margin-top: 0; padding-inline: var(--gutter); font-size: 18cqi; line-height: 0.98; text-align: left; white-space: normal; }
+  /* name, words, then the dome on its horizon, then the caption */
+  .hero-dome-wrap { position: relative; bottom: auto; margin-top: var(--space-2xl); border-bottom: 1px solid var(--color-rule); }
+  /* the caption sits below the horizon here: the day sky gives way to the paper there */
+  .sky-layer--day { background: linear-gradient(to bottom, transparent, var(--sky-day-top) 14%, var(--sky-day-low) 80%, var(--color-paper) 88%); }
+  .hero-copy, .hero-plate { position: static; translate: none; width: auto; padding-inline: var(--gutter); text-align: left; }
+  .hero-plate::before { display: none; }
+  .hero-copy { margin: var(--space-lg) 0 0; }
+  .hero-sentence { margin-inline: 0; }
+  .hero-actions { justify-content: flex-start; flex-wrap: wrap; gap: var(--space-lg); margin-top: var(--space-lg); }
+  .hero-plate { margin-top: var(--space-xl); padding-bottom: var(--space-md); }
+}
+
+/* ---------- the twelve-column grid under the hero */
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); }
+.rule--double { margin: 0; border: 0; border-top: 3px double var(--color-ink); }
+
+/* ---------- the paper */
+.paper { padding-top: var(--section-gap); padding-bottom: var(--section-gap-s); }
+.paper-title { margin-top: var(--space-lg); max-width: 22ch; font-size: clamp(2.25rem, 3vw + 1rem, 3.625rem); line-height: 1.1; }
+.byline { margin-top: var(--space-lg); color: var(--color-ink-2); }
+.paper > .rule--double { margin-top: var(--space-2xl); }
+.abstract { padding-top: var(--space-xl); row-gap: var(--space-md); }
+.abstract > .label { grid-column: 1 / span 2; }
+.abstract > p { grid-column: 3 / span 7; line-height: 1.65; color: var(--color-ink-2); }
+.keywords { margin-top: var(--space-2xl); padding-top: var(--space-lg); border-top: 1px solid var(--color-rule); }
+.keywords > .label { grid-column: 1 / span 2; }
+.keywords > p { grid-column: 3 / -1; color: var(--color-ink-2); }
+
+.specimen { margin: var(--space-3xl) 0 0; padding-top: var(--space-md); border-top: 1px solid var(--color-rule); align-items: start; }
+.specimen-label { grid-column: 1 / span 2; }
+.specimen-number { position: relative; font-variant-numeric: tabular-nums lining-nums; grid-column: 3 / span 7; font-family: var(--font-display); font-size: clamp(9rem, 20.8vw, 18.75rem); line-height: 1; }
+.specimen-digits { display: block; font-variation-settings: "opsz" 96; letter-spacing: -0.03em; }
+/* Guides at the face's real figure height and baseline, in em of the digits
+   (measured from Besley in the browser: ascent 1.25, descent 0.425, so the
+   baseline sits 0.9125em down a line-height-1 box; the 2 and 9 rise 0.766em) */
+.guide { position: absolute; left: -0.05em; right: 0; border-top: 1px solid var(--color-guide); }
+.guide > span { position: absolute; right: 0; bottom: 4px; font-family: var(--font-body); font-size: var(--text-xs); line-height: 1; letter-spacing: 0; color: var(--color-accent); }
+.guide--cap { top: var(--fig-top, 0.147em); }
+.guide--base { top: var(--fig-base, 0.9125em); }
+.specimen-caption { grid-column: 10 / span 3; align-self: center; color: var(--color-ink-2); }
+
+/* ---------- the finding, the one ink band */
+/* the ink is its own layer, so the band can open out from the middle as it arrives (motion.jsx) */
+.band { position: relative; isolation: isolate; color: var(--color-band-ink); }
+.band-bg { position: absolute; inset: 0; z-index: -1; background: var(--color-band); color: var(--color-band-ink); transition: background-color var(--dur-long) var(--ease-out); }
+.band-inner { display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-3xl); min-height: 520px; padding-block: 100px var(--space-3xl); }
+.band-statement { max-width: 22ch; font-family: var(--font-display); font-variation-settings: "opsz" 96; font-size: clamp(2.25rem, 3.5vw + 1rem, 4rem); line-height: 1.12; letter-spacing: var(--tracking-display); text-wrap: balance; }
+.band-note { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); color: var(--color-band-2); }
+.band-note > .label { grid-column: 1 / span 2; color: var(--color-band-muted); }
+
+/* Figure 2, the Lottie: colours come from here through its layer classes */
+.cme { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); margin: 0; }
+.cme-canvas { grid-column: 1 / span 9; aspect-ratio: 960 / 360; min-width: 0; }
+.cme-canvas svg { width: 100%; height: 100%; overflow: visible; }
+/* the limb ejection may leave the frame upward into the band padding */
+.cme-canvas svg > g { clip-path: none; }
+.cme-canvas .cme-sun path { fill: var(--cme-sun); }
+.cme-canvas .cme-corona path { fill: var(--cme-corona); }
+.cme-canvas .cme-centre path { fill: var(--cme-hit); stroke: var(--cme-hit); }
+.cme-canvas .cme-limb path { fill: var(--cme-pass); stroke: var(--cme-pass); }
+.cme-canvas .cme-earth path { fill: var(--cme-earth); }
+.cme-canvas :is(.cme-field, .cme-pulse) path { stroke: var(--cme-earth); }
+.cme-canvas .cme-line path { stroke: var(--color-band-muted); }
+.cme-caption { grid-column: 10 / -1; align-self: end; display: flex; flex-direction: column; gap: var(--space-md); font-size: var(--text-sm); line-height: 1.55; color: var(--color-band-2); }
+.cme-caption > .label { color: var(--color-band-muted); }
+.cme-keys { display: flex; flex-direction: column; gap: var(--space-xs); margin: 0; padding: 0; list-style: none; color: var(--color-band-ink); }
+.cme-key { display: flex; align-items: center; gap: var(--space-sm); }
+.cme-key::before { content: ""; flex: none; width: 22px; border-top: 2px solid var(--cme-hit); }
+.cme-key--limb::before { border-top-color: var(--cme-pass); }
+@media (max-width: 60rem) { .cme-canvas, .cme-caption { grid-column: 1 / -1; } .cme-caption { margin-top: var(--space-lg); } }
+.band-note > p { grid-column: 3 / span 6; max-width: 60ch; line-height: 1.65; }
+@media (max-width: 60rem) { .band-note > .label, .band-note > p { grid-column: 1 / -1; } .band-note > p { margin-top: var(--space-sm); } }
+
+/* ---------- section heads shared by the imported sections */
+:is(.about, .research, .notes, .offduty) > h2 { font-size: clamp(2.5rem, 2vw + 1.5rem, 3.5rem); }
+:is(.notes-lede, .offduty-lede) { margin-top: var(--space-md); max-width: 44ch; color: var(--color-ink-2); }
+
+/* ---------- about: the story on the left, the facts as a ruled list on the right */
+.about { padding-top: var(--section-gap-s); }
+.about-body { margin-top: var(--space-3xl); row-gap: var(--space-2xl); align-items: start; }
+.about-text { grid-column: 3 / span 5; display: flex; flex-direction: column; gap: var(--space-md); max-width: 62ch; line-height: 1.65; color: var(--color-ink-2); }
+.about-lead { max-width: 24ch; margin-top: var(--space-2xl); font-family: var(--font-display); font-size: clamp(2rem, 2.6vw + 1rem, 3.5rem); line-height: 1.14; letter-spacing: var(--tracking-display); text-wrap: balance; color: var(--color-ink); }
+.about-side { grid-column: 9 / -1; }
+.about-photo { aspect-ratio: 4 / 5; margin-bottom: var(--space-lg); border-radius: var(--radius-card); }
+/* the duotone multiplies over paper and lightens with ink; on the dark paper that
+   washes out, so at night the two tones swap: highlights take the ink, shadows the paper */
+:root[data-theme="dark"] [data-slot]:has(> img) { background: var(--color-ink); color: var(--color-paper); }
+:root[data-theme="dark"] [data-slot]:has(> img)::before { background: var(--color-paper); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) [data-slot]:has(> img) { background: var(--color-ink); color: var(--color-paper); }
+  :root:not([data-theme]) [data-slot]:has(> img)::before { background: var(--color-paper); }
+}
+.facts { margin: 0; border-top: 3px double var(--color-ink); }
+.fact-row { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: var(--space-md); padding-block: var(--space-sm); border-bottom: 1px solid var(--color-rule); }
+.fact-row dt { font-size: var(--text-sm); color: var(--color-muted); }
+.fact-row dd { margin: 0; }
+
+/* ---------- research: the current study, set as the head of a second paper */
+.research { padding-top: var(--section-gap); }
+.study { margin-top: var(--space-2xl); }
+.study-question { max-width: 26ch; margin-top: var(--space-xl); font-family: var(--font-display); font-size: clamp(1.75rem, 2vw + 1rem, 3rem); line-height: 1.18; letter-spacing: var(--tracking-display); text-wrap: balance; color: var(--color-ink-2); }
+.study-head { padding-top: var(--space-md); align-items: baseline; row-gap: var(--space-xs); }
+.study-label { grid-column: 1 / span 8; }
+.study-status { grid-column: 9 / -1; justify-self: end; font-size: var(--text-sm); color: var(--color-accent); }
+.study-title { margin-top: var(--space-xl); max-width: 26ch; font-size: clamp(1.75rem, 2vw + 1rem, 2.75rem); font-weight: 400; line-height: 1.12; }
+.study-body { margin-top: var(--space-2xl); row-gap: var(--space-lg); }
+.study-text { grid-column: 3 / span 7; display: flex; flex-direction: column; gap: var(--space-md); line-height: 1.65; color: var(--color-ink-2); }
+.tags { grid-column: 10 / -1; display: flex; flex-wrap: wrap; align-content: start; gap: var(--space-xs); margin: 0; padding: 0; list-style: none; }
+.tags li { padding: 0.25em 0.75em; border: 1px solid var(--color-rule-2); border-radius: 999px; font-size: var(--text-sm); color: var(--color-ink-2); }
+
+/* the BSc results under Figure 1 */
+.results { margin-top: var(--space-4xl); padding-top: var(--space-md); border-top: 1px solid var(--color-rule); row-gap: var(--space-md); }
+.results-label { grid-column: 1 / span 2; }
+.results-body { grid-column: 3 / span 7; display: flex; flex-direction: column; gap: var(--space-xl); line-height: 1.65; color: var(--color-ink-2); }
+.corr { width: 100%; border-collapse: collapse; }
+.corr-caption { padding-bottom: var(--space-xs); caption-side: top; text-align: left; }
+.corr th { padding-bottom: var(--space-xs); border-bottom: 1px solid var(--color-ink); font-size: var(--text-sm); font-weight: 500; text-align: left; color: var(--color-muted); }
+.corr td { padding-block: var(--space-sm); border-bottom: 1px solid var(--color-rule); vertical-align: baseline; }
+.corr-r { width: 7rem; font-family: var(--font-display); font-size: var(--text-title); font-variant-numeric: tabular-nums lining-nums; color: var(--color-ink); }
+.results-line { font-size: var(--text-lead); line-height: 1.45; color: var(--color-ink); }
+.results-tools { font-size: var(--text-sm); }
+.results-tools .label { margin-right: 0.5em; }
+.charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-columns); margin-top: var(--space-2xl); }
+.chart { margin: 0; }
+.chart--wide { grid-column: 1 / -1; }
+.chart img { width: 100%; border: 1px solid var(--color-rule); }
+.chart-caption { margin-top: var(--space-xs); font-size: var(--text-sm); color: var(--color-muted); }
+
+/* ---------- field notes: two notes, each under a double rule like a paper's head */
+.notes { padding-top: var(--section-gap-s); }
+.note-list { margin: var(--space-2xl) 0 0; padding: 0; list-style: none; row-gap: var(--space-xl); }
+.note { grid-column: span 6; display: flex; flex-direction: column; gap: var(--space-sm); padding-top: var(--space-md); border-top: 3px double var(--color-ink); }
+.note-n { font-size: var(--text-xs); color: var(--color-muted); }
+.note-title { max-width: 22ch; font-size: clamp(1.5rem, 1.2vw + 1rem, 2.125rem); font-weight: 400; line-height: 1.15; }
+.note-text { max-width: 46ch; color: var(--color-ink-2); }
+.note-status { font-size: var(--text-sm); color: var(--color-accent); }
+
+/* ---------- off duty: the travel constellation on its own patch of night sky */
+.offduty { padding-top: var(--section-gap-s); padding-bottom: var(--section-gap); }
+.travel { margin: var(--space-2xl) 0 0; }
+.travel-sky { overflow: hidden; border-radius: var(--radius-card); background: var(--color-band); transition: background-color var(--dur-long) var(--ease-out); }
+.travel-map { width: 100%; height: auto; }
+.travel .stars-field circle { fill: var(--color-star); }
+.travel-links line { stroke: var(--cme-earth); stroke-opacity: 0.45; stroke-width: 1.6; stroke-dasharray: 4 6; }
+.travel-halo { fill: var(--cme-earth); opacity: 0.2; transition: opacity var(--dur-short) var(--ease-out); }
+.travel-dot { fill: var(--color-star); }
+.travel-label { fill: var(--color-band-2); font-family: var(--font-body); font-size: 15px; }
+.travel-star--home .travel-halo, .travel-star--home .travel-dot { fill: var(--cme-sun); }
+.travel-star--home .travel-label { fill: var(--cme-sun); font-weight: 600; }
+.travel-star:hover .travel-halo { opacity: 0.5; }
+.travel-caption { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-md); margin-top: var(--space-sm); font-size: var(--text-sm); color: var(--color-muted); }
+.travel-title { font-weight: 500; color: var(--color-ink); }
+.travel-list { display: none; }
+.pastimes { margin: var(--space-4xl) 0 0; padding: 0; list-style: none; row-gap: var(--space-2xl); }
+.pastime { grid-column: span 5; padding-top: var(--space-md); border-top: 1px solid var(--color-rule); }
+.pastime:nth-child(even) { grid-column: 7 / span 5; }
+.pastime-title { margin-bottom: var(--space-sm); font-size: var(--text-title); font-weight: 400; }
+.pastime p { line-height: 1.55; color: var(--color-ink-2); }
+.pastime cite { font-style: normal; font-weight: 500; color: var(--color-ink); }
+.fact-box { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--space-md); align-items: baseline; margin-top: var(--space-4xl); padding-block: var(--space-xl); border-block: 1px solid var(--color-rule); }
+.fact-label { grid-column: 1 / span 2; }
+.fact-text { grid-column: 3 / span 7; font-family: var(--font-display); font-size: clamp(1.5rem, 1.4vw + 1rem, 2.25rem); line-height: 1.25; color: var(--color-ink); transition: opacity 200ms var(--ease-out), translate 200ms var(--ease-out); }
+.fact-text[data-out="on"] { opacity: 0; translate: 0 -8px; }
+.text-btn { grid-column: 10 / -1; justify-self: end; display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; font: inherit; cursor: pointer; }
+.text-btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+:root:not(.js) .text-btn { display: none; }
+.offduty-more { margin-top: var(--space-xl); }
+@media (max-width: 60rem) {
+  .about-text, .about-side, .study-label, .study-status, .study-text, .tags, .results-label, .results-body, .fact-label, .fact-text, .text-btn { grid-column: 1 / -1; }
+  .study-status, .text-btn { justify-self: start; }
+  .pastime, .pastime:nth-child(even) { grid-column: span 6; }
+}
+@media (max-width: 40rem) {
+  .note, .pastime, .pastime:nth-child(even) { grid-column: 1 / -1; }
+  .pastimes, .fact-box { margin-top: var(--space-2xl); }
+  .charts { grid-template-columns: minmax(0, 1fr); }
+  .travel-label { display: none; }
+  .travel-list { display: inline; }
+}
+
+/* ---------- languages, a waterfall: each word at its true size, cut to its row */
+.languages { padding-top: var(--section-gap-s); }
+.languages h2 { font-size: clamp(2.5rem, 2vw + 1.5rem, 3.5rem); }
+.waterfall { margin: var(--space-2xl) 0 0; padding: 0; list-style: none; border-bottom: 1px solid var(--color-rule); }
+.waterfall-row { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); padding-block: var(--space-md); border-top: 1px solid var(--color-rule); }
+.waterfall-meta { grid-column: 1 / span 2; display: flex; flex-direction: column; gap: var(--space-xs); padding-top: var(--space-2xs); font-size: var(--text-sm); color: var(--color-ink-2); }
+.waterfall-meta .mono { color: var(--color-muted); font-size: var(--text-xs); }
+/* the stage clips sideways only past generous padding, so ascenders, descenders
+   and the Devanagari headline stay whole while the hover loop runs inside it */
+.waterfall-stage {
+  position: relative; grid-column: 3 / -1; min-width: 0; overflow: hidden;
+  padding-block: 0.22em 0.26em; margin-block: -0.22em -0.26em;
+  font-size: min(calc(var(--size) * 1px), calc(var(--size) * 0.18vw));
+}
+.waterfall-word { white-space: nowrap; line-height: 1.35; }
+.waterfall-marquee {
+  position: absolute; inset: 0; display: flex; align-items: center; opacity: 0; visibility: hidden; pointer-events: none;
+  font-family: var(--font-display); letter-spacing: var(--tracking-display); line-height: 1.35;
+}
+.marquee-track { display: flex; flex: none; white-space: nowrap; }
+.marquee-item { display: inline-flex; align-items: center; gap: 0.32em; padding-right: 0.32em; color: var(--color-ink); }
+.marquee-item:nth-child(even) { color: var(--color-accent); }
+.marquee-star { width: 0.3em; height: 0.3em; flex: none; fill: var(--color-accent); }
+.marquee-item:nth-child(even) .marquee-star { fill: var(--color-ink); }
+/* without the script, or with reduced motion, hovering simply swaps the word for its English name */
+:root:not(.js) .waterfall-row:hover .waterfall-word { opacity: 0; }
+:root:not(.js) .waterfall-row:hover .waterfall-marquee { opacity: 1; visibility: visible; }
+@media (prefers-reduced-motion: reduce) {
+  .waterfall-row:hover .waterfall-word { opacity: 0; }
+  .waterfall-row:hover .waterfall-marquee { opacity: 1; visibility: visible; }
+}
+.face-display { font-family: var(--font-display); font-variation-settings: "opsz" 96; letter-spacing: var(--tracking-display); }
+.face-devanagari { font-family: var(--font-devanagari); }
+.face-bengali { font-family: var(--font-bengali); }
+
+/* ---------- record */
+.record { padding-top: var(--section-gap); }
+.record h2 { font-size: clamp(2.5rem, 2vw + 1.5rem, 3.5rem); }
+.record > .rule--double { margin-top: var(--space-2xl); }
+.record-list { margin: 0 0 var(--space-md); padding: 0; list-style: none; }
+.record-row { padding-block: var(--space-2xl); border-bottom: 1px solid var(--color-rule); align-items: baseline; }
+.record-when { grid-column: 1 / span 2; font-size: var(--text-sm); color: var(--color-muted); }
+.record-main { grid-column: 3 / span 7; }
+.record-what { margin: 0; max-width: none; font-family: var(--font-display); font-size: var(--text-title); font-weight: 400; line-height: 1.2; }
+.record-org { margin-top: var(--space-2xs); color: var(--color-ink-2); }
+.record-points { display: flex; flex-direction: column; gap: var(--space-2xs); margin: var(--space-md) 0 0; padding-left: 1.1em; color: var(--color-ink-2); line-height: 1.55; }
+.record-points li::marker { color: var(--color-accent); }
+.record-sub { max-width: none; margin-top: var(--space-3xl); padding-bottom: var(--space-md); border-bottom: 1px solid var(--color-ink); font-size: var(--text-title); font-weight: 400; }
+.skills { padding-top: var(--space-lg); row-gap: var(--space-xl); }
+.skill-group { grid-column: span 4; }
+.skill-group h4 { margin: 0 0 var(--space-sm); }
+.skill-group ul { display: flex; flex-direction: column; gap: var(--space-2xs); margin: 0; padding: 0; list-style: none; }
+.record-cv { margin-top: var(--space-2xl); }
+.record-where { grid-column: 10 / span 3; color: var(--color-ink-2); }
+
+/* ---------- footer: the page ends on ink, the name set across the whole width */
+.footer { position: relative; overflow: clip; background: var(--color-band); color: var(--color-band-ink); transition: background-color var(--dur-long) var(--ease-out); }
+.footer-inner { container-type: inline-size; padding-block: var(--section-gap) var(--space-xl); }
+.footer-head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); align-items: end; padding-bottom: var(--space-2xl); border-bottom: 1px solid var(--color-band-muted); }
+.footer-head > :first-child { grid-column: 1 / span 8; }
+.footer-title { max-width: none; font-size: clamp(3rem, 5vw + 1rem, 6rem); }
+.footer-note { margin-top: var(--space-md); max-width: 44ch; color: var(--color-band-2); }
+.footer-head > :last-child { grid-column: 9 / -1; justify-self: end; }
+.footer-cols { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--space-xl); padding-block: var(--space-2xl) var(--space-3xl); }
+.footer-col { grid-column: span 3; min-width: 0; }
+.footer-list { overflow-wrap: anywhere; }
+.footer-label { margin-bottom: var(--space-sm); font-family: var(--font-body); font-size: var(--text-sm); font-weight: 500; letter-spacing: 0; line-height: 1.4; color: var(--color-band-muted); }
+.footer-list { display: flex; flex-direction: column; gap: var(--space-xs); margin: 0; padding: 0; list-style: none; }
+.footer .link { color: var(--color-band-ink); }
+.footer .link::after { background: var(--color-band-2); }
+.footer .fill { border-color: var(--color-band-muted); color: var(--color-band-ink); }
+.footer-mark { margin: 0; overflow: hidden; font-family: var(--font-display); font-size: var(--mark-size, 11.5cqi); line-height: 1.05; letter-spacing: -0.03em; white-space: nowrap; color: var(--color-band-ink); }
+.footer-base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-sm) var(--space-lg); margin-top: var(--space-lg); padding-top: var(--space-lg); border-top: 1px solid var(--color-band-muted); font-size: var(--text-sm); color: var(--color-band-2); }
+
+/* ---------- narrower screens */
+@media (max-width: 87.5rem) { .footer-col { grid-column: span 6; } }
+@media (max-width: 60rem) {
+  .abstract > .label, .keywords > .label, .specimen-label { grid-column: 1 / -1; }
+  .abstract > p, .keywords > p { grid-column: 1 / -1; }
+  .specimen-number { grid-column: 1 / -1; margin-top: var(--space-md); }
+  .specimen-caption { grid-column: 1 / -1; margin-top: var(--space-lg); }
+  .record-when { grid-column: 1 / -1; }
+  .record-main { grid-column: 1 / span 8; }
+  .record-where { grid-column: 9 / -1; }
+  .skill-group { grid-column: span 6; }
+  .waterfall-meta { grid-column: 1 / -1; flex-direction: row; gap: var(--space-md); }
+  .waterfall-stage { grid-column: 1 / -1; }
+  .footer-head > :first-child, .footer-head > :last-child { grid-column: 1 / -1; }
+  .footer-head > :last-child { justify-self: start; margin-top: var(--space-lg); }
+  .footer-col:first-child { grid-column: 1 / -1; }
+}
+@media (max-width: 40rem) {
+  .nav { gap: var(--space-md); }
+  .nav-links { display: none; }
+  .record-main, .record-where { grid-column: 1 / -1; }
+  .skill-group { grid-column: 1 / -1; }
+  .record-where { margin-top: var(--space-xs); }
+  .band-inner { min-height: 0; padding-block: var(--space-3xl); }
+}

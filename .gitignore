@@ -1,0 +1,11 @@
+# local working files that stay off the public repo
+.claude/
+design/
+docs/
+site/.hallmark/
+
+# build output and dependencies
+site/node_modules/
+site/.next/
+site/out/
+site/next-env.d.ts
